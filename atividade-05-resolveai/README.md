@@ -26,3 +26,7 @@ Abra `index.html` no navegador. Esta primeira versão é um protótipo funcional
 
 ## Tecnologias planejadas
 React, Vite, JavaScript, Supabase, PostgreSQL e Vercel. A versão estática atual pode ser aberta diretamente no navegador.
+
+
+## Versão React (Vite)
+A versão React está na pasta [`react-app/`](./react-app/README.md). Para executar, entre nessa pasta, rode `npm install` e depois `npm run dev`. Ela contém painel, cadastro, busca e atualização de solicitações, com armazenamento demonstrativo no navegador. Ainda não possui banco remoto nem autenticação real.
