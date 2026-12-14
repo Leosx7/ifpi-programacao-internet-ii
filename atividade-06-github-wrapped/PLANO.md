@@ -7,7 +7,7 @@ Entrega: 16/12/2026 — Google Classroom
 
 ## Situação
 
-Plano elaborado a partir dos dois anexos. Aguardando revisão do aluno antes do código, conforme o enunciado. Nenhuma etapa de implementação concluída. Os registros de aprendizado serão preenchidos após a explicação e revisão de cada etapa; não representam aprendizado já demonstrado pelo aluno.
+Plano elaborado a partir dos dois anexos. Plano aprovado pelo aluno em 14/12/2026. O aluno pediu execução contínua e explicações concentradas no roteiro final do vídeo. Os registros de aprendizado serão preenchidos após a explicação e revisão de cada etapa; não representam aprendizado já demonstrado pelo aluno.
 
 ## Produto e decisões
 
@@ -51,8 +51,13 @@ As primeiras etapas podem usar estruturas vazias identificadas como provisórias
 
 - [x] Ler os anexos e inspecionar a estrutura do repositório.
 - [x] Registrar o plano antes do código.
-- [ ] Revisão do plano pelo aluno.
+- [x] Revisão do plano pelo aluno.
 - [ ] Implementar e revisar as dez etapas.
 - [ ] Configurar Supabase e Vercel gratuitos.
 - [ ] Validar aplicação publicada.
 - [ ] Gravar vídeo e entregar os três links.
+
+## Diário técnico
+
+### Etapa 1 — roteamento
+Estrutura criada com route group (site), segmentos dinâmicos e slot de modal com rota interceptada. As páginas iniciais são provisórias. O grupo não altera a URL; compartilhar pode abrir em modal por navegação interna ou em página completa por acesso direto. Registro técnico do desenvolvimento; entendimento pessoal do aluno não foi presumido.
