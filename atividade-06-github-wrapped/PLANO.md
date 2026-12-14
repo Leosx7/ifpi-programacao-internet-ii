@@ -109,7 +109,7 @@ GET devolve somente JSON salvo e responde 404 quando ausente. POST view incremen
 - Navegação entre stories preservou a pausa; reações foram salvas e atualizadas de zero para um.
 - Compartilhamento em modal confirmado na navegação interna e em página completa no acesso direto. Link de compartilhamento sem prefetch para evitar reutilizar a versão de página inteira após redirecionamento de uma Action.
 - Ajuste nas setas para funcionar também quando um botão ou link está focado; espaço preserva a ação nativa desses controles.
-- Roteiro de fala pronto em ROTEIRO_VIDEO.md. Gravação e publicação do vídeo são do aluno.
+- Orientações de fala fornecidas separadamente ao aluno. Gravação e publicação do vídeo são do aluno.
 
 ### Verificação final e correção de ausência
 
