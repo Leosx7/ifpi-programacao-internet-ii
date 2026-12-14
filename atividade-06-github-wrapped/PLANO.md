@@ -76,3 +76,6 @@ Boundaries com Tentar de novo e páginas 404 próprias. Mensagens de falha não 
 
 ### Etapa 6 — Server Components
 Home, ranking, avatar e números são componentes do servidor. Tipos públicos separados dos futuros módulos server-only. CSS responsivo e fonte local; next/image permite somente o host de avatares. As fronteiras de cliente ficam no player, formulário, reações e error.tsx exigido pelo framework. Validação: lint e TypeScript.
+
+### Etapa 7 — dados
+API GitHub com paginação de repositórios, até três páginas de eventos e token só no servidor. Métricas tratam vazio, empates, janela móvel e fuso de Brasília. Tabelas gw_wrapped/gw_reactions e view gw_rankings isolam o app no banco compartilhado autorizado. RLS só permite leitura pública; escrita/RPC apenas service_role. Testes de métricas e validação criados. A integração real depende da recuperação do acesso ao Supabase (conector retornou falha de autenticação).
