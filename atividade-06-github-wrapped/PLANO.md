@@ -64,3 +64,6 @@ Estrutura criada com route group (site), segmentos dinâmicos e slot de modal co
 
 ### Etapa 2 — layouts
 Layout raiz com fonte Geist local via next/font e metadata. Player no grupo (stories), acima de [tela], para manter a instância entre stories. Fonte local elimina dependência do Google no build. Validação: lint e TypeScript.
+
+### Etapa 3 — navegação
+Link troca as telas; useRouter avança a cada sete segundos e responde às setas. Pausa preserva o tempo decorrido; aba oculta e modal suspendem o avanço. O resumo permanece aberto. Modal usa dialog nativo para foco e Escape. Validação: lint e TypeScript; integração de navegação será testada no navegador.
