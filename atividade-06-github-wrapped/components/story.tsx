@@ -160,6 +160,7 @@ export async function StoryContent({
             <Link
               className="button"
               href={`/${w.username}/compartilhar`}
+              prefetch={false}
               scroll={false}
             >
               Compartilhar retrospectiva ↗

@@ -25,7 +25,11 @@ export default async function Cover({
         <Link className="button" href={`/${w.username}/numeros`}>
           Começar retrospectiva →
         </Link>
-        <Link className="button secondary" href={`/${w.username}/compartilhar`}>
+        <Link
+          className="button secondary"
+          href={`/${w.username}/compartilhar`}
+          prefetch={false}
+        >
           Compartilhar ↗
         </Link>
       </div>

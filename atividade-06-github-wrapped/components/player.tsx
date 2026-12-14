@@ -47,7 +47,7 @@ export function Player({
         index < 0 ||
         document.querySelector("dialog[open]") ||
         (e.target as HTMLElement).closest(
-          'input,textarea,button,a,select,[contenteditable="true"]',
+          'input,textarea,select,[contenteditable="true"]',
         )
       )
         return;
@@ -59,7 +59,10 @@ export function Player({
         e.preventDefault();
         router.push(`/${usuario}/${slides[index - 1]}`, { scroll: false });
       }
-      if (e.code === "Space") {
+      if (
+        e.code === "Space" &&
+        !(e.target as HTMLElement).closest("button,a")
+      ) {
         e.preventDefault();
         setPaused((v) => !v);
       }
@@ -107,7 +110,11 @@ export function Player({
             Próxima →
           </Link>
         ) : (
-          <Link href={`/${usuario}/compartilhar`} scroll={false}>
+          <Link
+            href={`/${usuario}/compartilhar`}
+            scroll={false}
+            prefetch={false}
+          >
             Compartilhar ↗
           </Link>
         )}

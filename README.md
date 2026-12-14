@@ -10,4 +10,6 @@ Repositório para as atividades da disciplina **Programação para Internet II (
 - [Atividade 04 — Arquiteturas em Camadas, ORM e Autenticação](./atividade-04-topico3-arch-orm-auth/)
 - [Atividade 05 — ResolveAí: Solicitação de Serviços](./atividade-05-resolveai/)
 
+- [Atividade 06 — GitHub Wrapped com Next.js 16 e Supabase](./atividade-06-github-wrapped/)
+
 Novas atividades serão adicionadas em pastas próprias, preservando o histórico de evolução da disciplina.
