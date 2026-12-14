@@ -5,7 +5,6 @@
 Retrospectivas compartilháveis de perfis públicos do GitHub, com cinco stories, player automático, reações persistentes e ranking. Next.js 16 (App Router), TypeScript, CSS Modules e Supabase. O próprio Next.js executa o servidor: não há backend separado.
 
 - [Plano e diário técnico](PLANO.md)
-- [Roteiro de fala do vídeo](ROTEIRO_VIDEO.md)
 - [Script SQL](supabase/schema.sql)
 - App: https://ifpi-github-wrapped-leosx7.vercel.app
 - Entrega: **16/12/2026**, no Google Classroom, com links do repositório, app e vídeo do YouTube.
@@ -114,4 +113,4 @@ Se a integração Git da Vercel não tiver permissão para este repositório, o 
 
 ## Vídeo
 
-Use [ROTEIRO_VIDEO.md](ROTEIRO_VIDEO.md). A proposta é uma avaliação crítica do Next.js com evidências do projeto, não apenas um passeio pelas telas. Grave com sua voz e ajuste as opiniões para refletir o que você realmente entendeu e experimentou. O enunciado deixou `[N] minutos` sem definir um número; confirme esse limite com o professor.
+A proposta é uma avaliação crítica do Next.js com evidências do projeto, não apenas um passeio pelas telas. Grave com sua voz e ajuste as opiniões para refletir o que você realmente entendeu e experimentou. O enunciado deixou `[N] minutos` sem definir um número; confirme esse limite com o professor.
