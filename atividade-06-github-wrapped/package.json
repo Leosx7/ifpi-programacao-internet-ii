@@ -21,8 +21,9 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10",
+    "eslint": "9.39.5",
     "eslint-config-next": "16.5.1",
+    "prettier": "3.10.3",
     "tsx": "4.23.16",
     "typescript": "^5"
   }

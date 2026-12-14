@@ -1,1 +1,218 @@
-.player{max-width:790px;margin:auto;background:#1c1b23;border:1px solid #37343f;border-radius:24px;padding:28px}.progress{display:flex;gap:7px}.progress a{display:block;flex:1;height:7px;border-radius:8px;background:#494653;overflow:hidden}.progress span{display:block;height:100%;background:#d0ff71;width:0}.player section{min-height:420px}.controls{display:flex;justify-content:space-between;align-items:center;gap:12px}.controls button,.controls a{background:#302d39;padding:12px 18px;border-radius:12px;color:#fff;border:0;font:inherit;cursor:pointer}.controls a[aria-disabled=true]{opacity:.35;pointer-events:none}.story{padding:35px 0}.story h1{font-size:clamp(36px,6vw,64px);margin:12px 0 28px}.eyebrow{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:#d0ff71}.meta{color:#b5afc1;font-size:13px}.bar{height:12px;background:#3e3948;border-radius:10px;overflow:hidden}.bar span{display:block;background:#d0ff71;height:100%;border-radius:10px}.languages{display:grid;gap:21px;padding:0;list-style:none}.languages li>div:first-child{display:flex;justify-content:space-between;margin-bottom:8px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.numbers>div{padding:24px 14px;background:#292630;border-radius:16px}.numbers strong{font-size:clamp(24px,5vw,48px);display:block;color:#d0ff71;letter-spacing:-.05em}.numbers span{font-size:13px;color:#b5afc1}.summary{padding:24px;border-radius:18px;background:#d0ff71;color:#15180e}.summary h2{font-size:35px}.summary p{color:#384028}.summary .numbers>div{background:#bddf77}.summary .numbers strong{color:#171b10}.summary .numbers span{color:#384028}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.notice{border-left:3px solid #b494ef;padding-left:15px;font-size:13px}.dialog{width:min(100%,540px);background:#24202d;color:#fff;border:1px solid #6a6076;border-radius:24px;padding:32px}.dialog::backdrop{background:#0b090ed9}.dialog h1{font-size:36px}.shareUrl{overflow-wrap:anywhere;background:#15121b;padding:16px;border-radius:10px;display:block}.reactionRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.reactionRow button{font:inherit;border:1px solid #574d66;border-radius:99px;color:white;background:#282132;padding:12px 18px;cursor:pointer}.reactionRow button:disabled{opacity:.5}.empty{padding:28px;border:1px dashed #554a65;border-radius:16px;color:#bbb3c8}@media(max-width:540px){.player{padding:19px;border-radius:20px}.numbers{grid-template-columns:1fr}.numbers>div{padding:14px;display:flex;gap:16px;align-items:center}.numbers strong{font-size:32px}.story{padding-top:26px}.controls{gap:6px}.controls a,.controls button{font-size:13px;padding:12px}.summary{padding:18px}}
+.player {
+  max-width: 790px;
+  margin: auto;
+  background: #1c1b23;
+  border: 1px solid #37343f;
+  border-radius: 24px;
+  padding: 28px;
+}
+.progress {
+  display: flex;
+  gap: 7px;
+}
+.progress a {
+  display: block;
+  flex: 1;
+  height: 7px;
+  border-radius: 8px;
+  background: #494653;
+  overflow: hidden;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: #d0ff71;
+  width: 0;
+}
+.player section {
+  min-height: 420px;
+}
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.controls button,
+.controls a {
+  background: #302d39;
+  padding: 12px 18px;
+  border-radius: 12px;
+  color: #fff;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.controls a[aria-disabled="true"] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.story {
+  padding: 35px 0;
+}
+.story h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  margin: 12px 0 28px;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #d0ff71;
+}
+.meta {
+  color: #b5afc1;
+  font-size: 13px;
+}
+.bar {
+  height: 12px;
+  background: #3e3948;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  background: #d0ff71;
+  height: 100%;
+  border-radius: 10px;
+}
+.languages {
+  display: grid;
+  gap: 21px;
+  padding: 0;
+  list-style: none;
+}
+.languages li > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.numbers > div {
+  padding: 24px 14px;
+  background: #292630;
+  border-radius: 16px;
+}
+.numbers strong {
+  font-size: clamp(24px, 5vw, 48px);
+  display: block;
+  color: #d0ff71;
+  letter-spacing: -0.05em;
+}
+.numbers span {
+  font-size: 13px;
+  color: #b5afc1;
+}
+.summary {
+  padding: 24px;
+  border-radius: 18px;
+  background: #d0ff71;
+  color: #15180e;
+}
+.summary h2 {
+  font-size: 35px;
+}
+.summary p {
+  color: #384028;
+}
+.summary .numbers > div {
+  background: #bddf77;
+}
+.summary .numbers strong {
+  color: #171b10;
+}
+.summary .numbers span {
+  color: #384028;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+.notice {
+  border-left: 3px solid #b494ef;
+  padding-left: 15px;
+  font-size: 13px;
+}
+.dialog {
+  width: min(100%, 540px);
+  background: #24202d;
+  color: #fff;
+  border: 1px solid #6a6076;
+  border-radius: 24px;
+  padding: 32px;
+}
+.dialog::backdrop {
+  background: #0b090ed9;
+}
+.dialog h1 {
+  font-size: 36px;
+}
+.shareUrl {
+  overflow-wrap: anywhere;
+  background: #15121b;
+  padding: 16px;
+  border-radius: 10px;
+  display: block;
+}
+.reactionRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.reactionRow button {
+  font: inherit;
+  border: 1px solid #574d66;
+  border-radius: 99px;
+  color: white;
+  background: #282132;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+.reactionRow button:disabled {
+  opacity: 0.5;
+}
+.empty {
+  padding: 28px;
+  border: 1px dashed #554a65;
+  border-radius: 16px;
+  color: #bbb3c8;
+}
+@media (max-width: 540px) {
+  .player {
+    padding: 19px;
+    border-radius: 20px;
+  }
+  .numbers {
+    grid-template-columns: 1fr;
+  }
+  .numbers > div {
+    padding: 14px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .numbers strong {
+    font-size: 32px;
+  }
+  .story {
+    padding-top: 26px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .controls a,
+  .controls button {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .summary {
+    padding: 18px;
+  }
+}
