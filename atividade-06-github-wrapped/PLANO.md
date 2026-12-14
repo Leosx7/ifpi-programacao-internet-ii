@@ -70,3 +70,6 @@ Link troca as telas; useRouter avança a cada sete segundos e responde às setas
 
 ### Etapa 4 — loading e streaming
 loading.tsx nas telas e dois Suspense independentes no Ranking. Listas serão ligadas ao banco na etapa 7. Validação: geração das rotas e TypeScript.
+
+### Etapa 5 — tratamento de erros
+Boundaries com Tentar de novo e páginas 404 próprias. Mensagens de falha não expõem tokens nem respostas internas. A integração chamará notFound para ausência de usuário/retrospectiva e deixará erros operacionais chegarem ao boundary. Validação: lint e TypeScript.
