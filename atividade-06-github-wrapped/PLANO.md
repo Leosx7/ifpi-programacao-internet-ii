@@ -67,3 +67,6 @@ Layout raiz com fonte Geist local via next/font e metadata. Player no grupo (sto
 
 ### Etapa 3 — navegação
 Link troca as telas; useRouter avança a cada sete segundos e responde às setas. Pausa preserva o tempo decorrido; aba oculta e modal suspendem o avanço. O resumo permanece aberto. Modal usa dialog nativo para foco e Escape. Validação: lint e TypeScript; integração de navegação será testada no navegador.
+
+### Etapa 4 — loading e streaming
+loading.tsx nas telas e dois Suspense independentes no Ranking. Listas serão ligadas ao banco na etapa 7. Validação: geração das rotas e TypeScript.
