@@ -61,3 +61,6 @@ As primeiras etapas podem usar estruturas vazias identificadas como provisórias
 
 ### Etapa 1 — roteamento
 Estrutura criada com route group (site), segmentos dinâmicos e slot de modal com rota interceptada. As páginas iniciais são provisórias. O grupo não altera a URL; compartilhar pode abrir em modal por navegação interna ou em página completa por acesso direto. Registro técnico do desenvolvimento; entendimento pessoal do aluno não foi presumido.
+
+### Etapa 2 — layouts
+Layout raiz com fonte Geist local via next/font e metadata. Player no grupo (stories), acima de [tela], para manter a instância entre stories. Fonte local elimina dependência do Google no build. Validação: lint e TypeScript.
