@@ -82,3 +82,6 @@ API GitHub com paginação de repositórios, até três páginas de eventos e to
 
 ### Etapa 8 — cache
 use cache, cacheLife e cacheTag em GitHub, retrospectiva, contagens e ranking. Dados públicos não dependem de cookies dentro do cache. Tags por usuário permitem invalidar consultas após geração/atualização; reações têm tag por ID. Validação: lint e build de produção.
+
+### Etapa 9 — Server Actions
+gerarWrapped salva e redireciona; atualizarWrapped invalida o cache GitHub antes da nova busca e preserva views/reações; reagir valida usuário/tipo e salva no servidor. Formulários usam useActionState com estado pendente. updateTag invalida Wrapped, ranking e contagens após gravações. Erros de API chegam ao error.tsx. Validação: lint e TypeScript.
