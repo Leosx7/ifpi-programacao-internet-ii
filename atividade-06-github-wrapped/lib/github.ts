@@ -1,4 +1,5 @@
 import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 import type { GitHubEvent, Profile, Repo } from "./types";
 import { calculateMetrics } from "./metrics";
 export class GitHubError extends Error {constructor(public status:number){super(status===404?'Usuário não encontrado.':status===403||status===429?'Limite da API do GitHub atingido.':'Não foi possível consultar o GitHub.')}}
@@ -8,6 +9,8 @@ async function request<T>(path:string):Promise<T>{
  return response.json() as Promise<T>;
 }
 export async function fetchGitHub(username:string){
+ "use cache";
+ cacheLife("hours");cacheTag(`github-${username}`);
  const profile=await request<Profile>(`/users/${encodeURIComponent(username)}`);
  const repos:Repo[]=[];
  for(let page=1;page<=100;page++){const batch=await request<Repo[]>(`/users/${username}/repos?type=owner&per_page=100&sort=full_name&page=${page}`);repos.push(...batch);if(batch.length<100)break;if(page===100)throw new Error('Perfil excede o limite de repositórios desta aplicação.');}

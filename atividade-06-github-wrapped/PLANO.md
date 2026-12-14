@@ -79,3 +79,6 @@ Home, ranking, avatar e números são componentes do servidor. Tipos públicos s
 
 ### Etapa 7 — dados
 API GitHub com paginação de repositórios, até três páginas de eventos e token só no servidor. Métricas tratam vazio, empates, janela móvel e fuso de Brasília. Tabelas gw_wrapped/gw_reactions e view gw_rankings isolam o app no banco compartilhado autorizado. RLS só permite leitura pública; escrita/RPC apenas service_role. Testes de métricas e validação criados. A integração real depende da recuperação do acesso ao Supabase (conector retornou falha de autenticação).
+
+### Etapa 8 — cache
+use cache, cacheLife e cacheTag em GitHub, retrospectiva, contagens e ranking. Dados públicos não dependem de cookies dentro do cache. Tags por usuário permitem invalidar consultas após geração/atualização; reações têm tag por ID. Validação: lint e build de produção.
