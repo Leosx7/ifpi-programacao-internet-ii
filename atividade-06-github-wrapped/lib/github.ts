@@ -33,28 +33,34 @@ export async function fetchGitHub(username: string) {
   "use cache";
   cacheLife("hours");
   cacheTag(`github-${username}`);
-  const profile = await request<Profile>(
-    `/users/${encodeURIComponent(username)}`,
-  );
-  const repos: Repo[] = [];
-  for (let page = 1; page <= 100; page++) {
-    const batch = await request<Repo[]>(
-      `/users/${username}/repos?type=owner&per_page=100&sort=full_name&page=${page}`,
+  // Tratar ausência antes da fronteira serializada do cache.
+  try {
+    const profile = await request<Profile>(
+      `/users/${encodeURIComponent(username)}`,
     );
-    repos.push(...batch);
-    if (batch.length < 100) break;
-    if (page === 100)
-      throw new Error(
-        "Perfil excede o limite de repositórios desta aplicação.",
+    const repos: Repo[] = [];
+    for (let page = 1; page <= 100; page++) {
+      const batch = await request<Repo[]>(
+        `/users/${username}/repos?type=owner&per_page=100&sort=full_name&page=${page}`,
       );
+      repos.push(...batch);
+      if (batch.length < 100) break;
+      if (page === 100)
+        throw new Error(
+          "Perfil excede o limite de repositórios desta aplicação.",
+        );
+    }
+    const events: GitHubEvent[] = [];
+    for (let page = 1; page <= 3; page++) {
+      const batch = await request<GitHubEvent[]>(
+        `/users/${username}/events/public?per_page=100&page=${page}`,
+      );
+      events.push(...batch);
+      if (batch.length < 100) break;
+    }
+    return calculateMetrics(profile, repos, events, new Date().toISOString());
+  } catch (error) {
+    if (error instanceof GitHubError && error.status === 404) return null;
+    throw error;
   }
-  const events: GitHubEvent[] = [];
-  for (let page = 1; page <= 3; page++) {
-    const batch = await request<GitHubEvent[]>(
-      `/users/${username}/events/public?per_page=100&page=${page}`,
-    );
-    events.push(...batch);
-    if (batch.length < 100) break;
-  }
-  return calculateMetrics(profile, repos, events, new Date().toISOString());
 }

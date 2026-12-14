@@ -2,7 +2,7 @@
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { normalizeUsername } from "./config";
-import { fetchGitHub, GitHubError } from "./github";
+import { fetchGitHub } from "./github";
 import { getWrapped, saveWrapped } from "./wrapped";
 import { database } from "./supabase";
 import type { ActionState } from "./types";
@@ -17,14 +17,9 @@ export async function gerarWrapped(
       error:
         "Digite um usuário válido do GitHub: até 39 letras, números ou hífens.",
     };
-  try {
-    const metrics = await fetchGitHub(username);
-    await saveWrapped(username, metrics);
-  } catch (error) {
-    if (error instanceof GitHubError && error.status === 404)
-      redirect(`/${username}`);
-    throw error;
-  }
+  const metrics = await fetchGitHub(username);
+  if (!metrics) redirect(`/${username}`);
+  await saveWrapped(username, metrics);
   updateTag(`wrapped-${username}`);
   updateTag("ranking");
   redirect(`/${username}`);
@@ -36,17 +31,13 @@ export async function atualizarWrapped(
   const username = normalizeUsername(form.get("username"));
   if (!username) return { error: "Usuário inválido." };
   updateTag(`github-${username}`);
-  try {
-    const metrics = await fetchGitHub(username);
-    await saveWrapped(username, metrics);
-  } catch (error) {
-    if (error instanceof GitHubError && error.status === 404)
-      return {
-        error:
-          "Este usuário não foi encontrado no GitHub. A versão anterior foi mantida.",
-      };
-    throw error;
-  }
+  const metrics = await fetchGitHub(username);
+  if (!metrics)
+    return {
+      error:
+        "Este usuário não foi encontrado no GitHub. A versão anterior foi mantida.",
+    };
+  await saveWrapped(username, metrics);
   updateTag(`wrapped-${username}`);
   updateTag("ranking");
   return { success: "Retrospectiva atualizada com os dados do GitHub." };

@@ -54,7 +54,7 @@ As primeiras etapas podem usar estruturas vazias identificadas como provisórias
 - [x] Revisão do plano pelo aluno.
 - [x] Implementar e verificar tecnicamente as dez etapas.
 - [x] Configurar Supabase compartilhado autorizado e Vercel Hobby.
-- [ ] Validar aplicação publicada.
+- [x] Validar aplicação publicada.
 - [ ] Gravar vídeo e entregar os três links.
 
 ## Diário técnico
@@ -110,3 +110,12 @@ GET devolve somente JSON salvo e responde 404 quando ausente. POST view incremen
 - Compartilhamento em modal confirmado na navegação interna e em página completa no acesso direto. Link de compartilhamento sem prefetch para evitar reutilizar a versão de página inteira após redirecionamento de uma Action.
 - Ajuste nas setas para funcionar também quando um botão ou link está focado; espaço preserva a ação nativa desses controles.
 - Roteiro de fala pronto em ROTEIRO_VIDEO.md. Gravação e publicação do vídeo são do aluno.
+
+### Verificação final e correção de ausência
+
+- GET ausente: 404; GET inválido: 400; POST ausente: 404; POST com outra origem: 403.
+- Três incrementos concorrentes no banco real devolveram 2, 3 e 4; o contador passou de 1 para 4, sem perda.
+- Atualizar buscou novos dados e preservou a reação salva e as quatro visitas; ranking confirmou ambas as contagens.
+- A primeira verificação de usuário inexistente encontrou um problema de serialização de erros personalizados pela fronteira de cache. Corrigido tratando o 404 dentro da função cacheada, retornando ausência serializável; Actions não dependem mais de instanceof fora dessa fronteira.
+- A capa mostra collectedAt, a data real da consulta, mesmo quando uma nova geração reutiliza o cache.
+- As opiniões do roteiro são sugestões para o aluno revisar; não foi presumida compreensão pessoal de cada etapa.

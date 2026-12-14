@@ -36,8 +36,8 @@ export async function RankingList({ order }: { order: "views" | "reactions" }) {
           </span>
           <span className="rank-value">
             {order === "views"
-              ? `${row.views} visitas`
-              : `${row.reaction_count} reações`}{" "}
+              ? `${row.views} ${row.views === 1 ? "visita" : "visitas"}`
+              : `${row.reaction_count} ${row.reaction_count === 1 ? "reação" : "reações"}`}{" "}
             ↗
           </span>
         </Link>

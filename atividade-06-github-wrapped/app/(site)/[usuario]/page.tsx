@@ -38,7 +38,7 @@ export default async function Cover({
       </div>
       <p className="hint">
         Dados públicos coletados em{" "}
-        {new Date(w.updated_at).toLocaleString("pt-BR", {
+        {new Date(w.data.collectedAt).toLocaleString("pt-BR", {
           timeZone: "America/Sao_Paulo",
         })}{" "}
         (Brasília).

@@ -28,7 +28,7 @@ export function Reactions({
             name="kind"
             value={r.kind}
             disabled={pending}
-            aria-label={`${r.label}: ${counts[r.kind]} reações`}
+            aria-label={`${r.label}: ${counts[r.kind]} ${counts[r.kind] === 1 ? "reação" : "reações"}`}
           >
             {r.emoji} {counts[r.kind]}
           </button>
