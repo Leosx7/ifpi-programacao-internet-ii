@@ -85,3 +85,6 @@ use cache, cacheLife e cacheTag em GitHub, retrospectiva, contagens e ranking. D
 
 ### Etapa 9 — Server Actions
 gerarWrapped salva e redireciona; atualizarWrapped invalida o cache GitHub antes da nova busca e preserva views/reações; reagir valida usuário/tipo e salva no servidor. Formulários usam useActionState com estado pendente. updateTag invalida Wrapped, ranking e contagens após gravações. Erros de API chegam ao error.tsx. Validação: lint e TypeScript.
+
+### Etapa 10 — API Routes
+GET devolve somente JSON salvo e responde 404 quando ausente. POST view incrementa atomicamente via RPC e invalida tags usando revalidateTag (updateTag é exclusivo de Actions). Player registra uma visualização por usuário por sessão do navegador; pré-busca de links não executa a mutação. Validação: build e testes HTTP; teste de concorrência real depende do banco conectado.

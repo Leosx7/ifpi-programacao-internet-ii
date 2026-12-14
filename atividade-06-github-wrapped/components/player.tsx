@@ -52,3 +52,16 @@ export function ShareDialog({children}:{children:React.ReactNode}){
  useEffect(()=>{const dialog=ref.current;dialog?.showModal();return ()=>dialog?.close()},[]);
  return <dialog ref={ref} className={styles.dialog} aria-label="Compartilhar retrospectiva" onCancel={(e)=>{e.preventDefault();router.back()}} onClick={e=>{if(e.target===e.currentTarget)router.back()}}><button className="button secondary close" onClick={()=>router.back()} aria-label="Fechar compartilhamento">✕</button>{children}</dialog>;
 }
+
+// Somente a mutação de visualização sai do navegador. Métricas e banco são lidos no servidor.
+export function ViewRecorder({username}:{username:string}){
+ const sent=useRef(false);
+ useEffect(()=>{
+  if(sent.current)return;
+  const key=`wrapped-view-${username}`;
+  try{if(sessionStorage.getItem(key))return}catch{}
+  sent.current=true;
+  fetch(`/api/wrapped/${encodeURIComponent(username)}/view`,{method:'POST'}).then(response=>{if(response.ok){try{sessionStorage.setItem(key,'1')}catch{}}else{sent.current=false}}).catch(()=>{sent.current=false});
+ },[username]);
+ return null;
+}
