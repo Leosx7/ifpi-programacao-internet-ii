@@ -73,3 +73,6 @@ loading.tsx nas telas e dois Suspense independentes no Ranking. Listas serão li
 
 ### Etapa 5 — tratamento de erros
 Boundaries com Tentar de novo e páginas 404 próprias. Mensagens de falha não expõem tokens nem respostas internas. A integração chamará notFound para ausência de usuário/retrospectiva e deixará erros operacionais chegarem ao boundary. Validação: lint e TypeScript.
+
+### Etapa 6 — Server Components
+Home, ranking, avatar e números são componentes do servidor. Tipos públicos separados dos futuros módulos server-only. CSS responsivo e fonte local; next/image permite somente o host de avatares. As fronteiras de cliente ficam no player, formulário, reações e error.tsx exigido pelo framework. Validação: lint e TypeScript.
